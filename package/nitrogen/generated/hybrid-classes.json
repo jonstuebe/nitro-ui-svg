@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "SvgView": {
+      "android": {
+        "implementation": {
+          "className": "HybridSvgView"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridSvgView"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}
