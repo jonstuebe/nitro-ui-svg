@@ -1,0 +1,6 @@
+{
+  "name": "SvgExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
