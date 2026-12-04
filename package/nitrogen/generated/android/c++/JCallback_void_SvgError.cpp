@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JCallback_void_SvgError.hpp>
+#include <NitroSvg/private/JCallback_void_SvgError.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Svg/private/JSvgError.hpp>
+#include <NitroSvg/private/JSvgError.hpp>
 
-namespace margelo::nitro::app::svg {
+namespace margelo::nitro::nitroui::svg {
 
   jni::local_ref<JCallback_void_SvgError::JFunction_cxx> JCallback_void_SvgError::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_SvgError::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::svg::JSvgError>>::Type error) const {
+  JNIRetainedValue<void>::Type JCallback_void_SvgError::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::svg::JSvgError>>::Type error) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JSvgError>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::svg::JSvgError>>::borrow(error));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::svg::JSvgError>>::borrow(error));
   }
 
   jni::local_ref<JCallback_void_SvgError::JavaPart> JCallback_void_SvgError::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::svg {
 
   JCallback_void_SvgError::JCallback_void_SvgError(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::svg
+} // namespace margelo::nitro::nitroui::svg

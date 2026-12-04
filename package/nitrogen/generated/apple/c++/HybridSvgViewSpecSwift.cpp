@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/HybridSvgViewSpecSwift.hpp>
+#include <NitroSvg/private/HybridSvgViewSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::svg {
+namespace margelo::nitro::nitroui::svg {
 
   std::string HybridSvgViewSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -42,27 +42,27 @@ namespace margelo::nitro::app::svg {
     return _swiftPart.setTintColor(tintColor);
   }
 
-  ::Svg::SvgContentFit HybridSvgViewSpecSwift::getContentFit() {
+  ::NitroSvg::SvgContentFit HybridSvgViewSpecSwift::getContentFit() {
     return _swiftPart.getContentFit();
   }
 
-  void HybridSvgViewSpecSwift::setContentFit(::Svg::SvgContentFit contentFit) {
+  void HybridSvgViewSpecSwift::setContentFit(::NitroSvg::SvgContentFit contentFit) {
     return _swiftPart.setContentFit(contentFit);
   }
 
-  swift::Optional<Callback<void(const ::Svg::SvgSize&)>> HybridSvgViewSpecSwift::getOnLoad() {
+  swift::Optional<Callback<void(const ::NitroSvg::SvgSize&)>> HybridSvgViewSpecSwift::getOnLoad() {
     return _swiftPart.getOnLoad();
   }
 
-  void HybridSvgViewSpecSwift::setOnLoad(const swift::Optional<Callback<void(const ::Svg::SvgSize&)>>& onLoad) {
+  void HybridSvgViewSpecSwift::setOnLoad(const swift::Optional<Callback<void(const ::NitroSvg::SvgSize&)>>& onLoad) {
     return _swiftPart.setOnLoad(onLoad);
   }
 
-  swift::Optional<Callback<void(const ::Svg::SvgError&)>> HybridSvgViewSpecSwift::getOnError() {
+  swift::Optional<Callback<void(const ::NitroSvg::SvgError&)>> HybridSvgViewSpecSwift::getOnError() {
     return _swiftPart.getOnError();
   }
 
-  void HybridSvgViewSpecSwift::setOnError(const swift::Optional<Callback<void(const ::Svg::SvgError&)>>& onError) {
+  void HybridSvgViewSpecSwift::setOnError(const swift::Optional<Callback<void(const ::NitroSvg::SvgError&)>>& onError) {
     return _swiftPart.setOnError(onError);
   }
 
@@ -70,12 +70,12 @@ namespace margelo::nitro::app::svg {
 
   // Constructor
 
-  ::Svg::HybridSvgViewSpec_cxx HybridSvgViewSpecSwift::constructor() {
-    auto __result = ::Svg::HybridSvgViewSpec_cxx::constructor();
+  ::NitroSvg::HybridSvgViewSpec_cxx HybridSvgViewSpecSwift::constructor() {
+    auto __result = ::NitroSvg::HybridSvgViewSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::Svg::HybridSvgViewSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroSvg::HybridSvgViewSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridSvgViewSpecSwift::Class::get() {
@@ -91,4 +91,4 @@ namespace margelo::nitro::app::svg {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::svg
+} // namespace margelo::nitro::nitroui::svg

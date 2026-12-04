@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import SvgAppleCxx
+internal import NitroSvgAppleCxx
 public import NitroUIRenderer
 
 /**
@@ -16,11 +16,11 @@ public import NitroUIRenderer
 @_expose(Cxx)
 public final class HybridSvgViewSpec_cxx: HybridViewSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::app::svg::swift_bridge`)
-   * from `SvgAppleCxx/SvgAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::svg::swift_bridge`)
+   * from `NitroSvgAppleCxx/NitroSvgAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.app.svg.swift_bridge
+  public typealias bridge = margelo.nitro.nitroui.svg.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridSvgViewSpec`.
@@ -30,7 +30,7 @@ public final class HybridSvgViewSpec_cxx: HybridViewSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_ = .init()
 
   /**
    * Create a new `HybridSvgViewSpec_cxx` that wraps the given `HybridSvgViewSpec`.
@@ -72,13 +72,13 @@ public final class HybridSvgViewSpec_cxx: HybridViewSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_(value)
     return value
   }
 
@@ -86,7 +86,7 @@ public final class HybridSvgViewSpec_cxx: HybridViewSpec_cxx {
   // metadata from two modules when the base belongs to an external module.
   @_expose(!Cxx)
   public override func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_ {
-    let own: bridge.std__shared_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_ = getCxxPart()
+    let own: bridge.std__shared_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_ = getCxxPart()
     return bridge.upcast_SvgView_to_View(own)
   }
 
@@ -94,7 +94,7 @@ public final class HybridSvgViewSpec_cxx: HybridViewSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridSvgViewSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridSvgViewSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_ {
     return value.getCxxPart()
   }
 
@@ -170,21 +170,21 @@ public final class HybridSvgViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.contentFit = contentFit
   }
 
-  public final func getOnLoad() -> (margelo.nitro.app.svg.swift_bridge.Callback_void___Svg__SvgSize)? {
+  public final func getOnLoad() -> (margelo.nitro.nitroui.svg.swift_bridge.Callback_void___NitroSvg__SvgSize)? {
     let value = __implementation.onLoad
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnLoad(onLoad: (margelo.nitro.app.svg.swift_bridge.Callback_void___Svg__SvgSize)?) -> Void {
+  public final func setOnLoad(onLoad: (margelo.nitro.nitroui.svg.swift_bridge.Callback_void___NitroSvg__SvgSize)?) -> Void {
     __implementation.onLoad = onLoad.map { $0 }
   }
 
-  public final func getOnError() -> (margelo.nitro.app.svg.swift_bridge.Callback_void___Svg__SvgError)? {
+  public final func getOnError() -> (margelo.nitro.nitroui.svg.swift_bridge.Callback_void___NitroSvg__SvgError)? {
     let value = __implementation.onError
     return value.map { $0.toCpp() }
   }
 
-  public final func setOnError(onError: (margelo.nitro.app.svg.swift_bridge.Callback_void___Svg__SvgError)?) -> Void {
+  public final func setOnError(onError: (margelo.nitro.nitroui.svg.swift_bridge.Callback_void___NitroSvg__SvgError)?) -> Void {
     __implementation.onError = onError.map { $0 }
   }
 

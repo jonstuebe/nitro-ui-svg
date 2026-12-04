@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get SvgView() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.svg.SvgView')
+      hybridClass = NitroModules.getHybridClass('nitroui.svg.SvgView')
     }
     return hybridClass
   },

@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import SvgAppleCxx
+internal import NitroSvgAppleCxx
 
-public typealias Promise_void = margelo.nitro.app.svg.swift_bridge.Promise_void
+public typealias Promise_void = margelo.nitro.nitroui.svg.swift_bridge.Promise_void
 
 extension Promise_void {
   public typealias T = Void
-  private typealias bridge = margelo.nitro.app.svg.swift_bridge
+  private typealias bridge = margelo.nitro.nitroui.svg.swift_bridge
 
   public func __nitroResolve(result: ()) {
     resolve()

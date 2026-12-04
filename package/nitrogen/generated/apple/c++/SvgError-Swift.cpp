@@ -5,30 +5,30 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/SvgError-Swift.hpp>
-#include <Svg/private/Svg-Swift-Cxx-Umbrella.hpp>
+#include <NitroSvg/private/SvgError-Swift.hpp>
+#include <NitroSvg/private/NitroSvg-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Svg::SvgError JSIConverter<::Svg::SvgError>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSvg::SvgError JSIConverter<::NitroSvg::SvgError>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Svg::SvgError::init_cxx(JSIConverter<::Svg::SvgErrorKind>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))), JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))));
+    return ::NitroSvg::SvgError::init_cxx(JSIConverter<::NitroSvg::SvgErrorKind>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))), JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))));
   }
 
-  jsi::Value JSIConverter<::Svg::SvgError>::toJSI(jsi::Runtime& runtime, const ::Svg::SvgError& value) {
+  jsi::Value JSIConverter<::NitroSvg::SvgError>::toJSI(jsi::Runtime& runtime, const ::NitroSvg::SvgError& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<::Svg::SvgErrorKind>::toJSI(runtime, value.getKind_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<::NitroSvg::SvgErrorKind>::toJSI(runtime, value.getKind_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "message"), JSIConverter<swift::String>::toJSI(runtime, value.getMessage_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<swift::Optional<double>>::toJSI(runtime, value.getStatus_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Svg::SvgError>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSvg::SvgError>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::Svg::SvgErrorKind>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))) && JSIConverter<swift::Optional<double>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status")));
+    return JSIConverter<::NitroSvg::SvgErrorKind>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))) && JSIConverter<swift::Optional<double>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status")));
   }
 
 } // namespace margelo::nitro

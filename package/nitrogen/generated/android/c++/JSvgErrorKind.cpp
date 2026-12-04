@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JSvgErrorKind.hpp>
+#include <NitroSvg/private/JSvgErrorKind.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind> JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::svg::JSvgErrorKind::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind> JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::svg::JSvgErrorKind::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::svg::JSvgErrorKind> JSIConverter<jni::alias_ref<margelo::nitro::app::svg::JSvgErrorKind>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::svg::JSvgErrorKind::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::svg::JSvgErrorKind> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::svg::JSvgErrorKind::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("invalidSvg"): return 0;
@@ -30,7 +30,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::svg::JSvgErrorKind> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::svg::JSvgErrorKind> value) {
     switch (value->value()) {
       case 0: return createJSIString<"invalidSvg">(runtime);
       case 1: return createJSIString<"loadFailed">(runtime);
@@ -39,7 +39,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

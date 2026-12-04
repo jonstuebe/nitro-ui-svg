@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JCallback_void_SvgSize.hpp>
+#include <NitroSvg/private/JCallback_void_SvgSize.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Svg/private/JSvgSize.hpp>
+#include <NitroSvg/private/JSvgSize.hpp>
 
-namespace margelo::nitro::app::svg {
+namespace margelo::nitro::nitroui::svg {
 
   jni::local_ref<JCallback_void_SvgSize::JFunction_cxx> JCallback_void_SvgSize::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_SvgSize::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::svg::JSvgSize>>::Type size) const {
+  JNIRetainedValue<void>::Type JCallback_void_SvgSize::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::svg::JSvgSize>>::Type size) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JSvgSize>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::svg::JSvgSize>>::borrow(size));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::svg::JSvgSize>>::borrow(size));
   }
 
   jni::local_ref<JCallback_void_SvgSize::JavaPart> JCallback_void_SvgSize::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::svg {
 
   JCallback_void_SvgSize::JCallback_void_SvgSize(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::svg
+} // namespace margelo::nitro::nitroui::svg

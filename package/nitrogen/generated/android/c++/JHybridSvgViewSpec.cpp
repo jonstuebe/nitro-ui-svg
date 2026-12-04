@@ -5,23 +5,23 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JHybridSvgViewSpec.hpp>
+#include <NitroSvg/private/JHybridSvgViewSpec.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Svg/private/JSvgContentFit.hpp>
-#include <Svg/private/JCallback_void_SvgSize.hpp>
+#include <NitroSvg/private/JSvgContentFit.hpp>
+#include <NitroSvg/private/JCallback_void_SvgSize.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
-#include <Svg/private/JSvgSize.hpp>
-#include <Svg/private/JCallback_void_SvgError.hpp>
-#include <Svg/private/JSvgError.hpp>
+#include <NitroSvg/private/JSvgSize.hpp>
+#include <NitroSvg/private/JCallback_void_SvgError.hpp>
+#include <NitroSvg/private/JSvgError.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::svg {
+namespace margelo::nitro::nitroui::svg {
 
   JHybridSvgViewSpec::~JHybridSvgViewSpec() = default;
 
@@ -114,26 +114,26 @@ namespace margelo::nitro::app::svg {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JSvgContentFit> /* contentFit */)>("setContentFit");
     __method(_javaPart, CxxPart::getClass(), contentFit);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgSize::JavaPart>>> JHybridSvgViewSpec::getOnLoad() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgSize::JavaPart>>>()>("getOnLoad");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgSize::JavaPart>>> JHybridSvgViewSpec::getOnLoad() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgSize::JavaPart>>>()>("getOnLoad");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridSvgViewSpec::setOnLoad(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgSize::JavaPart>>>& onLoad) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgSize::JavaPart>>> /* onLoad */)>("setOnLoad");
+  void JHybridSvgViewSpec::setOnLoad(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgSize::JavaPart>>>& onLoad) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgSize::JavaPart>>> /* onLoad */)>("setOnLoad");
     __method(_javaPart, CxxPart::getClass(), onLoad);
   }
-  jni::local_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgError::JavaPart>>> JHybridSvgViewSpec::getOnError() {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgError::JavaPart>>>()>("getOnError");
+  jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgError::JavaPart>>> JHybridSvgViewSpec::getOnError() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgError::JavaPart>>>()>("getOnError");
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  void JHybridSvgViewSpec::setOnError(const jni::local_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgError::JavaPart>>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::app::svg::JCallback_void_SvgError::JavaPart>>> /* onError */)>("setOnError");
+  void JHybridSvgViewSpec::setOnError(const jni::local_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgError::JavaPart>>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::nitroui::svg::JCallback_void_SvgError::JavaPart>>> /* onError */)>("setOnError");
     __method(_javaPart, CxxPart::getClass(), onError);
   }
 
   // Methods
 
 
-} // namespace margelo::nitro::app::svg
+} // namespace margelo::nitro::nitroui::svg

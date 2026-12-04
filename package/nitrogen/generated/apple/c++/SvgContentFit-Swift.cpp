@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/SvgContentFit-Swift.hpp>
-#include <Svg/private/Svg-Swift-Cxx-Umbrella.hpp>
+#include <NitroSvg/private/SvgContentFit-Swift.hpp>
+#include <NitroSvg/private/NitroSvg-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Svg::SvgContentFit JSIConverter<::Svg::SvgContentFit>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSvg::SvgContentFit JSIConverter<::NitroSvg::SvgContentFit>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("contain"): return ::Svg::SvgContentFit::fromRawValue(0);
-      case hashString("cover"): return ::Svg::SvgContentFit::fromRawValue(1);
-      case hashString("fill"): return ::Svg::SvgContentFit::fromRawValue(2);
+      case hashString("contain"): return ::NitroSvg::SvgContentFit::fromRawValue(0);
+      case hashString("cover"): return ::NitroSvg::SvgContentFit::fromRawValue(1);
+      case hashString("fill"): return ::NitroSvg::SvgContentFit::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum SvgContentFit - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Svg::SvgContentFit>::toJSI(jsi::Runtime& runtime, const ::Svg::SvgContentFit& value) {
+  jsi::Value JSIConverter<::NitroSvg::SvgContentFit>::toJSI(jsi::Runtime& runtime, const ::NitroSvg::SvgContentFit& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"contain">(runtime);
       case 1: return createJSIString<"cover">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Svg::SvgContentFit>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSvg::SvgContentFit>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

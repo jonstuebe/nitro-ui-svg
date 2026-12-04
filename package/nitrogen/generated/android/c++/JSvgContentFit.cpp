@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JSvgContentFit.hpp>
+#include <NitroSvg/private/JSvgContentFit.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::svg::JSvgContentFit> JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::svg::JSvgContentFit::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::svg::JSvgContentFit> JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::svg::JSvgContentFit::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::svg::JSvgContentFit> JSIConverter<jni::alias_ref<margelo::nitro::app::svg::JSvgContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::svg::JSvgContentFit::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::svg::JSvgContentFit> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::svg::JSvgContentFit>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::svg::JSvgContentFit::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgContentFit>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgContentFit>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("contain"): return 0;
@@ -31,7 +31,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgContentFit>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::svg::JSvgContentFit> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgContentFit>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::svg::JSvgContentFit> value) {
     switch (value->value()) {
       case 0: return createJSIString<"contain">(runtime);
       case 1: return createJSIString<"cover">(runtime);
@@ -41,7 +41,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgContentFit>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgContentFit>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

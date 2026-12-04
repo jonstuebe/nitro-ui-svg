@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "svg"
   ],
   "apple": {
-    "moduleName": "Svg"
+    "moduleName": "NitroSvg"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "svg"
     ],
-    "cxxLibName": "Svg"
+    "cxxLibName": "NitroSvg"
   },
   "ignorePaths": [
     "**/node_modules",

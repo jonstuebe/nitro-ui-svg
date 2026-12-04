@@ -5,25 +5,25 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/SvgSize-Swift.hpp>
-#include <Svg/private/Svg-Swift-Cxx-Umbrella.hpp>
+#include <NitroSvg/private/SvgSize-Swift.hpp>
+#include <NitroSvg/private/NitroSvg-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Svg::SvgSize JSIConverter<::Svg::SvgSize>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSvg::SvgSize JSIConverter<::NitroSvg::SvgSize>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Svg::SvgSize::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
+    return ::NitroSvg::SvgSize::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
   }
 
-  jsi::Value JSIConverter<::Svg::SvgSize>::toJSI(jsi::Runtime& runtime, const ::Svg::SvgSize& value) {
+  jsi::Value JSIConverter<::NitroSvg::SvgSize>::toJSI(jsi::Runtime& runtime, const ::NitroSvg::SvgSize& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "width"), JSIConverter<double>::toJSI(runtime, value.getWidth_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "height"), JSIConverter<double>::toJSI(runtime, value.getHeight_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Svg::SvgSize>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSvg::SvgSize>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JSvgSize.hpp>
+#include <NitroSvg/private/JSvgSize.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -13,19 +13,19 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::svg::JSvgSize> JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgSize>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::svg::JSvgSize> JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgSize>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::svg::JSvgSize::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
+    return margelo::nitro::nitroui::svg::JSvgSize::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgSize>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::svg::JSvgSize> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgSize>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::svg::JSvgSize> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "width"), JSIConverter<jdouble>::toJSI(runtime, value->getWidth()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "height"), JSIConverter<jdouble>::toJSI(runtime, value->getHeight()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgSize>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgSize>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/HybridSvgViewSpec_cxx-Swift.hpp>
-#include <Svg/private/Svg-Swift-Cxx-Umbrella.hpp>
-#include <Svg/private/HybridSvgViewSpecSwift.hpp>
+#include <NitroSvg/private/HybridSvgViewSpec_cxx-Swift.hpp>
+#include <NitroSvg/private/NitroSvg-Swift-Cxx-Umbrella.hpp>
+#include <NitroSvg/private/HybridSvgViewSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::Svg::HybridSvgViewSpec_cxx JSIConverter<::Svg::HybridSvgViewSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::svg::HybridSvgViewSpecSwift>>::fromJSI(runtime, value);
-    return ::Svg::HybridSvgViewSpec_cxx::fromUnsafe(margelo::nitro::app::svg::swift_bridge::get_std__shared_ptr_margelo__nitro__app__svg__HybridSvgViewSpec_(hybridSpec));
+  ::NitroSvg::HybridSvgViewSpec_cxx JSIConverter<::NitroSvg::HybridSvgViewSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::svg::HybridSvgViewSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroSvg::HybridSvgViewSpec_cxx::fromUnsafe(margelo::nitro::nitroui::svg::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__svg__HybridSvgViewSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::Svg::HybridSvgViewSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::Svg::HybridSvgViewSpec_cxx& value) {
-    auto hybridSpec = ::Svg::HybridSvgViewSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::svg::HybridSvgViewSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroSvg::HybridSvgViewSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroSvg::HybridSvgViewSpec_cxx& value) {
+    auto hybridSpec = ::NitroSvg::HybridSvgViewSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::svg::HybridSvgViewSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::Svg::HybridSvgViewSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::svg::HybridSvgViewSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroSvg::HybridSvgViewSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::svg::HybridSvgViewSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

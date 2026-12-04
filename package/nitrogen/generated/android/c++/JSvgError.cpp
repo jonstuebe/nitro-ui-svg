@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/JSvgError.hpp>
-#include <Svg/private/JSvgErrorKind.hpp>
+#include <NitroSvg/private/JSvgError.hpp>
+#include <NitroSvg/private/JSvgErrorKind.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
@@ -18,24 +18,24 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::svg::JSvgError> JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::svg::JSvgError> JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgError>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::svg::JSvgError::create(JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))));
+    return margelo::nitro::nitroui::svg::JSvgError::create(JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgError>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::svg::JSvgError> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgError>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::svg::JSvgError> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::toJSI(runtime, value->getKind()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::toJSI(runtime, value->getKind()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "message"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getMessage()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::toJSI(runtime, value->getStatus()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgError>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgError>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<margelo::nitro::app::svg::JSvgErrorKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status")));
+    return JSIConverter<jni::local_ref<margelo::nitro::nitroui::svg::JSvgErrorKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "message"))) && JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status")));
   }
 
 } // namespace margelo::nitro

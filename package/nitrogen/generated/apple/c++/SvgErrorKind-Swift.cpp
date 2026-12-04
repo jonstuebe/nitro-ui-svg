@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Svg/private/SvgErrorKind-Swift.hpp>
-#include <Svg/private/Svg-Swift-Cxx-Umbrella.hpp>
+#include <NitroSvg/private/SvgErrorKind-Swift.hpp>
+#include <NitroSvg/private/NitroSvg-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,17 +14,17 @@
 
 namespace margelo::nitro {
 
-  ::Svg::SvgErrorKind JSIConverter<::Svg::SvgErrorKind>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSvg::SvgErrorKind JSIConverter<::NitroSvg::SvgErrorKind>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("invalidSvg"): return ::Svg::SvgErrorKind::fromRawValue(0);
-      case hashString("loadFailed"): return ::Svg::SvgErrorKind::fromRawValue(1);
+      case hashString("invalidSvg"): return ::NitroSvg::SvgErrorKind::fromRawValue(0);
+      case hashString("loadFailed"): return ::NitroSvg::SvgErrorKind::fromRawValue(1);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum SvgErrorKind - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Svg::SvgErrorKind>::toJSI(jsi::Runtime& runtime, const ::Svg::SvgErrorKind& value) {
+  jsi::Value JSIConverter<::NitroSvg::SvgErrorKind>::toJSI(jsi::Runtime& runtime, const ::NitroSvg::SvgErrorKind& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"invalidSvg">(runtime);
       case 1: return createJSIString<"loadFailed">(runtime);
@@ -33,7 +33,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Svg::SvgErrorKind>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSvg::SvgErrorKind>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {
