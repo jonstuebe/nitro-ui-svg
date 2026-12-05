@@ -21,7 +21,7 @@ import {
   SvgXml,
   Text as SvgText,
 } from 'nitro-ui-svg'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 
 // A single-color star, drawn in black: the tint recolors it.
 const starXml =
@@ -37,11 +37,12 @@ const badgeXml = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
 // The W3C's SVG logo: a viewBox, percent sizes and <use> references.
 const remoteUri = 'https://www.w3.org/Icons/SVG/svg-logo-v.svg'
 
-type BrokenId = 'badXml' | 'notFound' | 'missingFile' | 'badScheme'
-const brokenIds: ReadonlyArray<BrokenId> = ['badXml', 'notFound', 'missingFile', 'badScheme']
+type BrokenId = 'badXml' | 'notFound' | 'badHost' | 'missingFile' | 'badScheme'
+const brokenIds: ReadonlyArray<BrokenId> = ['badXml', 'notFound', 'badHost', 'missingFile', 'badScheme']
 const brokenTitles: Record<BrokenId, string> = {
   badXml: 'Bad XML',
   notFound: 'HTTP 404',
+  badHost: 'No host',
   missingFile: 'No file',
   badScheme: 'ftp://',
 }
@@ -49,6 +50,7 @@ const brokenSources: Record<BrokenId, { xml: string } | { uri: string }> = {
   // Not closed: no renderer parses it.
   badXml: { xml: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0 L10 10"' },
   notFound: { uri: 'https://www.w3.org/Icons/SVG/does-not-exist.svg' },
+  badHost: { uri: 'https://nitro-ui-svg-no-such-host.invalid/icon.svg' },
   missingFile: { uri: 'file:///nitro-ui-svg-example/missing.svg' },
   badScheme: { uri: 'ftp://example.com/icon.svg' },
 }
@@ -60,6 +62,19 @@ const datasets = [
   [8, 2, 6, 3, 10],
   [5, 5, 9, 1, 7],
 ] as const
+
+// Keep the last console.warn so the screen shows <Svg>'s skipped-element warning.
+let lastWarning = ''
+const originalWarn = console.warn
+console.warn = (...args: unknown[]) => {
+  lastWarning = args.map(String).join(' ')
+  originalWarn(...args)
+}
+
+// A custom component: <Svg> skips it (and warns) instead of drawing its circle.
+function CustomDot(_props: { fill: string }) {
+  return null
+}
 
 const describeError = (error: SvgError): string =>
   `${error.code}${error.status === undefined ? '' : ` (${error.status})`}: ${error.message}`
@@ -118,6 +133,9 @@ export function App() {
   const secondaryBackground = dark ? '#1c1c1e' : '#ffffff'
 
   const [tinted, setTinted] = useState(true)
+  const [showStar, setShowStar] = useState(true)
+  const [showCustom, setShowCustom] = useState(false)
+  const [warning, setWarning] = useState('')
   const [size, setSize] = useState(2)
   const [fit, setFit] = useState<SvgContentFit>('contain')
   const [broken, setBroken] = useState<BrokenId>('badXml')
@@ -161,7 +179,9 @@ export function App() {
 
   return (
     <ScrollView layout={{ flex: 1 }} style={{ background: dark ? 'black' : '#f2f2f7' }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24, paddingHorizontal: 20, gap: 8 }}>
+      <ScrollViewContent
+        layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 24, paddingHorizontal: 20, gap: 8 }}
+      >
         <Text fontSize={28} color={label}>
           nitro-ui-svg
         </Text>
@@ -172,7 +192,7 @@ export function App() {
         <Section title="SvgXml, tinted" />
         <Row>
           <SvgXml
-            xml={starXml}
+            xml={showStar ? starXml : null}
             tintColor={tinted ? accent : undefined}
             layout={{ width: 48, height: 48 }}
             {...track('star')}
@@ -184,6 +204,7 @@ export function App() {
         {outcome('star')}
         <Row>
           <Button label={`Tint: ${tinted ? 'on' : 'off'}`} onPress={() => setTinted((t) => !t)} />
+          <Button label={`Xml: ${showStar ? 'star' : 'null'}`} onPress={() => setShowStar((v) => !v)} />
         </Row>
 
         <Section title="SvgUri, remote" />
@@ -308,6 +329,43 @@ export function App() {
           </G>
         </Svg>
         {outcome('shapes')}
+        <Svg viewBox={[0, 0, 300, 80]} layout={{ width: '100%', aspectRatio: 300 / 80 }} {...track('shapes2')}>
+          <Circle cx={40} cy={40} r={30} fill="#ffcc00" stroke="#ff2d55" strokeWidth={6} />
+          <Polygon points={[[90, 70], [120, 10], [150, 70]]} fill="#34c759" stroke={label} strokeWidth={2} />
+          <SvgText x={165} y={50} fontSize={24} fontWeight="bold" fill="#0a84ff">
+            Svg!
+          </SvgText>
+          <Rect x={235} y={10} width={60} height={60} fill="none" stroke="#ff9500" strokeWidth={4} opacity={0.5} />
+          {showCustom ? <CustomDot fill="red" /> : null}
+        </Svg>
+        {outcome('shapes2')}
+        <Line text={`Custom component: ${showCustom ? 'rendered' : 'off'} · warning: ${warning || 'none'}`} />
+        <Row>
+          <Button
+            label={`Custom: ${showCustom ? 'on' : 'off'}`}
+            onPress={() => {
+              setShowCustom((v) => !v)
+              setTimeout(() => setWarning(lastWarning), 300)
+            }}
+          />
+        </Row>
+        <Text fontSize={11} color={0x8e8e93ff}>
+          {renderToSvgXml(
+            <>
+              <Circle cx={40} cy={40} r={30} fill="#ffcc00" stroke="#ff2d55" strokeWidth={6} />
+              <Ellipse cx={95} cy={40} rx={30} ry={20} fill="#5ac8fa" fillOpacity={0.7} />
+              <Path d="M0 0 L10 10" stroke="rgba(255, 0, 0, 0.5)" strokeLinecap="round" />
+              <SvgLine x1={0} y1={0} x2={5} y2={5} stroke="red" />
+              <Polyline points="1,2 3,4" fill="none" stroke="blue" strokeDasharray={[6, 3]} />
+              <G transform="translate(1 2)" fill="green">
+                <Rect width={4} height={4} rx={1} />
+              </G>
+              <SvgText x={1} y={2} textAnchor="middle">{'a < b & c'}</SvgText>
+              <CustomDot fill="red" />
+            </>,
+            [0, 0, 300, 80],
+          )}
+        </Text>
 
         <Section title="renderToSvgXml" />
         <Row>
@@ -317,7 +375,7 @@ export function App() {
           </Text>
         </Row>
         {outcome('triangle')}
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
